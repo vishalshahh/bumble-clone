@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DealMatch - Business Acquisition Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Landing Page -->
+    <div id="landing-page" class="page active">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-handshake"></i>
+                    <span>DealMatch</span>
+                </div>
+                <div class="nav-buttons">
+                    <button class="btn-secondary" onclick="showLogin()">Sign In</button>
+                    <button class="btn-primary" onclick="showSignup()">Get Started</button>
+                </div>
+            </div>
+        </nav>
+
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Where Business Dreams Meet Reality</h1>
+                <p>The modern way to buy and sell businesses. Sellers make the first move, AI guides the process, and everyone wins.</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary large" onclick="showSignup('seller')">I'm Selling a Business</button>
+                    <button class="btn-secondary large" onclick="showSignup('buyer')">I'm Looking to Buy</button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="floating-cards">
+                    <div class="business-card">
+                        <div class="card-header">
+                            <h4>Tech Startup</h4>
+                            <span class="price">$2.5M</span>
+                        </div>
+                        <p>SaaS platform with 10K+ users</p>
+                    </div>
+                    <div class="business-card">
+                        <div class="card-header">
+                            <h4>Restaurant Chain</h4>
+                            <span class="price">$850K</span>
+                        </div>
+                        <p>3 locations, established brand</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="container">
+                <h2>How DealMatch Works</h2>
+                <div class="features-grid">
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <h3>Smart Onboarding</h3>
+                        <p>Tailored questionnaires for buyers and sellers to create perfect matches</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3>Seller-First Matching</h3>
+                        <p>Sellers browse and choose their ideal buyers, just like modern dating</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h3>AI-Powered Process</h3>
+                        <p>Smart document analysis, deal structuring, and process guidance</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Signup Page -->
+    <div id="signup-page" class="page">
+        <div class="auth-container">
+            <div class="auth-header">
+                <button class="back-btn" onclick="showLanding()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <div class="logo">
+                    <i class="fas fa-handshake"></i>
+                    <span>DealMatch</span>
+                </div>
+            </div>
+            
+            <div class="auth-content">
+                <h2>Join DealMatch</h2>
+                <p>Choose your role to get started</p>
+                
+                <div class="role-selection">
+                    <div class="role-card" onclick="selectRole('buyer')">
+                        <div class="role-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h3>I'm a Buyer</h3>
+                        <p>Looking to acquire a business</p>
+                    </div>
+                    <div class="role-card" onclick="selectRole('seller')">
+                        <div class="role-icon">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <h3>I'm a Seller</h3>
+                        <p>Ready to sell my business</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Buyer Onboarding -->
+    <div id="buyer-onboarding" class="page">
+        <div class="onboarding-container">
+            <div class="onboarding-header">
+                <button class="back-btn" onclick="showSignup()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="buyer-progress"></div>
+                </div>
+                <span class="step-counter">Step <span id="buyer-step">1</span> of 5</span>
+            </div>
+
+            <div class="onboarding-content">
+                <!-- Step 1: Basic Info -->
+                <div class="onboarding-step active" data-step="1">
+                    <h2>Let's get to know you</h2>
+                    <p>Tell us about yourself and your acquisition goals</p>
+                    
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="Enter your full name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="your@email.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" placeholder="+1 (555) 123-4567">
+                    </div>
+                </div>
+
+                <!-- Step 2: Investment Profile -->
+                <div class="onboarding-step" data-step="2">
+                    <h2>Your Investment Profile</h2>
+                    <p>Help us understand your acquisition capacity</p>
+                    
+                    <div class="form-group">
+                        <label>Investment Budget Range</label>
+                        <div class="budget-options">
+                            <button class="option-btn" data-value="under-500k">Under $500K</button>
+                            <button class="option-btn" data-value="500k-1m">$500K - $1M</button>
+                            <button class="option-btn" data-value="1m-5m">$1M - $5M</button>
+                            <button class="option-btn" data-value="5m-plus">$5M+</button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Funding Source</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" value="personal-savings">
+                                <span>Personal Savings</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" value="sba-loan">
+                                <span>SBA Loan</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" value="investor-backing">
+                                <span>Investor Backing</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" value="seller-financing">
+                                <span>Seller Financing</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Industry Preferences -->
+                <div class="onboarding-step" data-step="3">
+                    <h2>Industry Interests</h2>
+                    <p>What types of businesses interest you most?</p>
+                    
+                    <div class="industry-grid">
+                        <div class="industry-card" data-industry="technology">
+                            <i class="fas fa-laptop-code"></i>
+                            <span>Technology</span>
+                        </div>
+                        <div class="industry-card" data-industry="retail">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>Retail</span>
+                        </div>
+                        <div class="industry-card" data-industry="food-beverage">
+                            <i class="fas fa-utensils"></i>
+                            <span>Food & Beverage</span>
+                        </div>
+                        <div class="industry-card" data-industry="healthcare">
+                            <i class="fas fa-heartbeat"></i>
+                            <span>Healthcare</span>
+                        </div>
+                        <div class="industry-card" data-industry="manufacturing">
+                            <i class="fas fa-industry"></i>
+                            <span>Manufacturing</span>
+                        </div>
+                        <div class="industry-card" data-industry="services">
+                            <i class="fas fa-handshake"></i>
+                            <span>Services</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4: Experience & Goals -->
+                <div class="onboarding-step" data-step="4">
+                    <h2>Your Experience</h2>
+                    <p>Tell us about your business background</p>
+                    
+                    <div class="form-group">
+                        <label>Business Ownership Experience</label>
+                        <select>
+                            <option>First-time buyer</option>
+                            <option>Owned 1-2 businesses</option>
+                            <option>Owned 3-5 businesses</option>
+                            <option>Serial entrepreneur (5+ businesses)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Timeline to Purchase</label>
+                        <div class="timeline-options">
+                            <button class="option-btn" data-value="immediate">Immediate (0-3 months)</button>
+                            <button class="option-btn" data-value="short-term">Short-term (3-6 months)</button>
+                            <button class="option-btn" data-value="medium-term">Medium-term (6-12 months)</button>
+                            <button class="option-btn" data-value="long-term">Long-term (12+ months)</button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>What's your primary goal?</label>
+                        <textarea placeholder="e.g., Build wealth through business ownership, transition from corporate career, expand existing portfolio..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Step 5: Verification -->
+                <div class="onboarding-step" data-step="5">
+                    <h2>Almost Done!</h2>
+                    <p>Let's verify your information and set up your profile</p>
+                    
+                    <div class="verification-card">
+                        <div class="verification-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4>Email Verification</h4>
+                                <p>We'll send a verification link to your email</p>
+                            </div>
+                            <button class="btn-secondary small">Verify</button>
+                        </div>
+                        
+                        <div class="verification-item">
+                            <i class="fas fa-id-card"></i>
+                            <div>
+                                <h4>Identity Verification</h4>
+                                <p>Upload a government-issued ID for security</p>
+                            </div>
+                            <button class="btn-secondary small">Upload</button>
+                        </div>
+                        
+                        <div class="verification-item">
+                            <i class="fas fa-university"></i>
+                            <div>
+                                <h4>Financial Verification</h4>
+                                <p>Verify your funding capacity (optional but recommended)</p>
+                            </div>
+                            <button class="btn-secondary small">Connect</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="onboarding-actions">
+                    <button class="btn-secondary" id="buyer-prev-btn" onclick="prevBuyerStep()" style="display: none;">Previous</button>
+                    <button class="btn-primary" id="buyer-next-btn" onclick="nextBuyerStep()">Continue</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Seller Onboarding -->
+    <div id="seller-onboarding" class="page">
+        <div class="onboarding-container">
+            <div class="onboarding-header">
+                <button class="back-btn" onclick="showSignup()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="seller-progress"></div>
+                </div>
+                <span class="step-counter">Step <span id="seller-step">1</span> of 6</span>
+            </div>
+
+            <div class="onboarding-content">
+                <!-- Step 1: Basic Info -->
+                <div class="onboarding-step active" data-step="1">
+                    <h2>Tell us about yourself</h2>
+                    <p>Let's start with your basic information</p>
+                    
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="Enter your full name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="your@email.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" placeholder="+1 (555) 123-4567">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Role in Business</label>
+                        <select>
+                            <option>Owner/Founder</option>
+                            <option>Co-owner</option>
+                            <option>Business Broker</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Step 2: Business Overview -->
+                <div class="onboarding-step" data-step="2">
+                    <h2>About Your Business</h2>
+                    <p>Give us an overview of what you're selling</p>
+                    
+                    <div class="form-group">
+                        <label>Business Name</label>
+                        <input type="text" placeholder="Enter your business name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Industry</label>
+                        <select>
+                            <option>Technology</option>
+                            <option>Retail</option>
+                            <option>Food & Beverage</option>
+                            <option>Healthcare</option>
+                            <option>Manufacturing</option>
+                            <option>Services</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Business Description</label>
+                        <textarea placeholder="Describe what your business does, its unique value proposition, and key strengths..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Years in Operation</label>
+                        <select>
+                            <option>Less than 1 year</option>
+                            <option>1-2 years</option>
+                            <option>3-5 years</option>
+                            <option>6-10 years</option>
+                            <option>10+ years</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Step 3: Financial Information -->
+                <div class="onboarding-step" data-step="3">
+                    <h2>Financial Overview</h2>
+                    <p>Help buyers understand your business value</p>
+                    
+                    <div class="form-group">
+                        <label>Annual Revenue (Last 12 Months)</label>
+                        <select>
+                            <option>Under $100K</option>
+                            <option>$100K - $500K</option>
+                            <option>$500K - $1M</option>
+                            <option>$1M - $5M</option>
+                            <option>$5M+</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Net Profit Margin</label>
+                        <select>
+                            <option>Less than 10%</option>
+                            <option>10% - 20%</option>
+                            <option>20% - 30%</option>
+                            <option>30%+</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Asking Price Range</label>
+                        <select>
+                            <option>Under $500K</option>
+                            <option>$500K - $1M</option>
+                            <option>$1M - $5M</option>
+                            <option>$5M+</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Revenue Growth Trend</label>
+                        <div class="growth-options">
+                            <button class="option-btn" data-value="declining">Declining</button>
+                            <button class="option-btn" data-value="stable">Stable</button>
+                            <button class="option-btn" data-value="growing">Growing</button>
+                            <button class="option-btn" data-value="rapid-growth">Rapid Growth</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4: Operations & Assets -->
+                <div class="onboarding-step" data-step="4">
+                    <h2>Operations & Assets</h2>
+                    <p>Tell us about your business operations</p>
+                    
+                    <div class="form-group">
+                        <label>Number of Employees</label>
+                        <select>
+                            <option>Just me (0 employees)</option>
+                            <option>1-5 employees</option>
+                            <option>6-20 employees</option>
+                            <option>21-50 employees</option>
+                            <option>50+ employees</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Business Location</label>
+                        <div class="location-options">
+                            <button class="option-btn" data-value="online-only">Online Only</button>
+                            <button class="option-btn" data-value="single-location">Single Location</button>
+                            <button class="option-btn" data-value="multiple-locations">Multiple Locations</button>
+                            <button class="option-btn" data-value="hybrid">Hybrid</button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Key Assets Included</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" value="inventory">
+                                <span>Inventory</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" value="equipment">
+                                <span>Equipment</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" value="real-estate">
+                                <span>Real Estate</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" value="intellectual-property">
+                                <span>Intellectual Property</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" value="customer-database">
+                                <span>Customer Database</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 5: Ideal Buyer -->
+                <div class="onboarding-step" data-step="5">
+                    <h2>Your Ideal Buyer</h2>
+                    <p>Help us find the perfect match for your business</p>
+                    
+                    <div class="form-group">
+                        <label>Preferred Buyer Experience Level</label>
+                        <div class="experience-options">
+                            <button class="option-btn" data-value="first-time">First-time buyer</button>
+                            <button class="option-btn" data-value="experienced">Experienced buyer</button>
+                            <button class="option-btn" data-value="industry-expert">Industry expert</button>
+                            <button class="option-btn" data-value="no-preference">No preference</button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Transition Involvement</label>
+                        <div class="transition-options">
+                            <button class="option-btn" data-value="hands-off">Complete handoff</button>
+                            <button class="option-btn" data-value="short-transition">Short transition (1-3 months)</button>
+                            <button class="option-btn" data-value="extended-transition">Extended transition (6+ months)</button>
+                            <button class="option-btn" data-value="stay-involved">Stay involved long-term</button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>What qualities matter most in a buyer?</label>
+                        <textarea placeholder="e.g., Industry experience, financial stability, cultural fit, growth vision..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Step 6: Timeline & Verification -->
+                <div class="onboarding-step" data-step="6">
+                    <h2>Timeline & Verification</h2>
+                    <p>Final details to complete your profile</p>
+                    
+                    <div class="form-group">
+                        <label>Timeline to Sell</label>
+                        <div class="timeline-options">
+                            <button class="option-btn" data-value="immediate">Immediate (0-3 months)</button>
+                            <button class="option-btn" data-value="short-term">Short-term (3-6 months)</button>
+                            <button class="option-btn" data-value="medium-term">Medium-term (6-12 months)</button>
+                            <button class="option-btn" data-value="exploring">Just exploring</button>
+                        </div>
+                    </div>
+                    
+                    <div class="verification-card">
+                        <div class="verification-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4>Email Verification</h4>
+                                <p>Verify your email address</p>
+                            </div>
+                            <button class="btn-secondary small">Verify</button>
+                        </div>
+                        
+                        <div class="verification-item">
+                            <i class="fas fa-building"></i>
+                            <div>
+                                <h4>Business Verification</h4>
+                                <p>Upload business registration documents</p>
+                            </div>
+                            <button class="btn-secondary small">Upload</button>
+                        </div>
+                        
+                        <div class="verification-item">
+                            <i class="fas fa-chart-line"></i>
+                            <div>
+                                <h4>Financial Documents</h4>
+                                <p>Upload recent financial statements (optional)</p>
+                            </div>
+                            <button class="btn-secondary small">Upload</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="onboarding-actions">
+                    <button class="btn-secondary" id="seller-prev-btn" onclick="prevSellerStep()" style="display: none;">Previous</button>
+                    <button class="btn-primary" id="seller-next-btn" onclick="nextSellerStep()">Continue</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Seller Dashboard -->
+    <div id="seller-dashboard" class="page">
+        <nav class="dashboard-nav">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-handshake"></i>
+                    <span>DealMatch</span>
+                </div>
+                <div class="nav-menu">
+                    <a href="#" class="nav-item active" onclick="showSellerSection('discover')">
+                        <i class="fas fa-search"></i>
+                        <span>Discover</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="showSellerSection('matches')">
+                        <i class="fas fa-heart"></i>
+                        <span>Matches</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="showSellerSection('deals')">
+                        <i class="fas fa-handshake"></i>
+                        <span>Active Deals</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="showSellerSection('profile')">
+                        <i class="fas fa-user"></i>
+                        <span>Profile</span>
+                    </a>
+                </div>
+                <div class="nav-actions">
+                    <button class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <div class="user-menu">
+                        <img src="public/1.jpg" alt="Profile" class="user-avatar">
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Discover Section -->
+        <div id="discover-section" class="dashboard-section active">
+            <div class="section-header">
+                <h1>Discover Buyers</h1>
+                <p>Swipe through potential buyers for your business</p>
+            </div>
+
+            <div class="discover-container">
+                <div class="buyer-cards-stack">
+                    <!-- Buyer Card 1 -->
+                    <div class="buyer-card" data-buyer="1">
+                        <div class="card-header">
+                            <div class="buyer-info">
+                                <img src="/public/3.jpg" alt="Michael Chen" class="buyer-avatar">
+                                <div class="buyer-details">
+                                    <h3>Michael Chen</h3>
+                                    <p class="buyer-title">Serial Entrepreneur</p>
+                                    <div class="buyer-stats">
+                                        <span class="stat">
+                                            <i class="fas fa-building"></i>
+                                            3 Acquisitions
+                                        </span>
+                                        <span class="stat">
+                                            <i class="fas fa-dollar-sign"></i>
+                                            $2M Budget
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="match-score">
+                                <div class="score-circle">
+                                    <span>92%</span>
+                                </div>
+                                <p>Match</p>
+                            </div>
+                        </div>
+
+                        <div class="card-content">
+                            <div class="buyer-highlights">
+                                <div class="highlight">
+                                    <i class="fas fa-target"></i>
+                                    <div>
+                                        <h4>Looking For</h4>
+                                        <p>Tech companies with recurring revenue</p>
+                                    </div>
+                                </div>
+                                <div class="highlight">
+                                    <i class="fas fa-clock"></i>
+                                    <div>
+                                        <h4>Timeline</h4>
+                                        <p>Ready to close in 3-6 months</p>
+                                    </div>
+                                </div>
+                                <div class="highlight">
+                                    <i class="fas fa-handshake"></i>
+                                    <div>
+                                        <h4>Experience</h4>
+                                        <p>Previously acquired SaaS companies</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="buyer-bio">
+                                <h4>About Michael</h4>
+                                <p>"I'm passionate about growing tech businesses and have successfully scaled three SaaS companies over the past decade. Looking for my next opportunity to partner with innovative founders."</p>
+                            </div>
+
+                            <div class="verification-badges">
+                                <span class="badge verified">
+                                    <i class="fas fa-check-circle"></i>
+                                    Verified Buyer
+                                </span>
+                                <span class="badge financial">
+                                    <i class="fas fa-university"></i>
+                                    Funds Verified
+                                </span>
+                                <span class="badge experience">
+                                    <i class="fas fa-star"></i>
+                                    Experienced
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="card-actions">
+                            <button class="action-btn reject" onclick="swipeCard('reject')">
+                                <i class="fas fa-times"></i>
+                            </button>
+                            <button class="action-btn info" onclick="showBuyerProfile(1)">
+                                <i class="fas fa-info"></i>
+                            </button>
+                            <button class="action-btn accept" onclick="swipeCard('accept')">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Buyer Card 2 -->
+                    <div class="buyer-card" data-buyer="2">
+                        <div class="card-header">
+                            <div class="buyer-info">
+                                <img src="/public/2.jpg" alt="Sarah Johnson" class="buyer-avatar">
+                                <div class="buyer-details">
+                                    <h3>Sarah Johnson</h3>
+                                    <p class="buyer-title">Private Equity Partner</p>
+                                    <div class="buyer-stats">
+                                        <span class="stat">
+                                            <i class="fas fa-building"></i>
+                                            12 Acquisitions
+                                        </span>
+                                        <span class="stat">
+                                            <i class="fas fa-dollar-sign"></i>
+                                            $5M Budget
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="match-score">
+                                <div class="score-circle">
+                                    <span>87%</span>
+                                </div>
+                                <p>Match</p>
+                            </div>
+                        </div>
+
+                        <div class="card-content">
+                            <div class="buyer-highlights">
+                                <div class="highlight">
+                                    <i class="fas fa-target"></i>
+                                    <div>
+                                        <h4>Looking For</h4>
+                                        <p>Profitable service businesses</p>
+                                    </div>
+                                </div>
+                                <div class="highlight">
+                                    <i class="fas fa-clock"></i>
+                                    <div>
+                                        <h4>Timeline</h4>
+                                        <p>Immediate acquisition ready</p>
+                                    </div>
+                                </div>
+                                <div class="highlight">
+                                    <i class="fas fa-handshake"></i>
+                                    <div>
+                                        <h4>Experience</h4>
+                                        <p>15+ years in M&A</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="buyer-bio">
+                                <h4>About Sarah</h4>
+                                <p>"I specialize in acquiring and scaling profitable service businesses. My team provides operational expertise and capital to help businesses reach their next growth phase."</p>
+                            </div>
+
+                            <div class="verification-badges">
+                                <span class="badge verified">
+                                    <i class="fas fa-check-circle"></i>
+                                    Verified Buyer
+                                </span>
+                                <span class="badge financial">
+                                    <i class="fas fa-university"></i>
+                                    Funds Verified
+                                </span>
+                                <span class="badge experience">
+                                    <i class="fas fa-star"></i>
+                                    Expert
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="card-actions">
+                            <button class="action-btn reject" onclick="swipeCard('reject')">
+                                <i class="fas fa-times"></i>
+                            </button>
+                            <button class="action-btn info" onclick="showBuyerProfile(2)">
+                                <i class="fas fa-info"></i>
+                            </button>
+                            <button class="action-btn accept" onclick="swipeCard('accept')">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- No more cards message -->
+                    <div class="no-more-cards">
+                        <i class="fas fa-search"></i>
+                        <h3>You're all caught up!</h3>
+                        <p>Check back later for new buyer profiles</p>
+                        <button class="btn-primary" onclick="refreshBuyerCards()">Refresh</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Matches Section -->
+        <div id="matches-section" class="dashboard-section">
+            <div class="section-header">
+                <h1>Your Matches</h1>
+                <p>Buyers who are interested in your business</p>
+            </div>
+
+            <div class="matches-container">
+                <div class="match-card">
+                    <div class="match-header">
+                        <img src="/public/3.jpg" alt="Michael Chen" class="match-avatar">
+                        <div class="match-info">
+                            <h3>Michael Chen</h3>
+                            <p>Matched 2 days ago</p>
+                        </div>
+                        <div class="match-status new">
+                            <span>New Match!</span>
+                        </div>
+                    </div>
+                    <div class="match-actions">
+                        <button class="btn-secondary" onclick="viewMatchProfile(1)">View Profile</button>
+                        <button class="btn-primary" onclick="startDealProcess(1)">Start Deal Process</button>
+                    </div>
+                </div>
+
+                <div class="match-card">
+                    <div class="match-header">
+                        <img src="/public/2.jpg" alt="Sarah Johnson" class="match-avatar">
+                        <div class="match-info">
+                            <h3>Sarah Johnson</h3>
+                            <p>Matched 1 week ago</p>
+                        </div>
+                        <div class="match-status active">
+                            <span>In Progress</span>
+                        </div>
+                    </div>
+                    <div class="match-actions">
+                        <button class="btn-secondary" onclick="viewMatchProfile(2)">View Profile</button>
+                        <button class="btn-primary" onclick="continueDeal(2)">Continue Deal</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Active Deals Section -->
+        <div id="deals-section" class="dashboard-section">
+            <div class="section-header">
+                <h1>Active Deals</h1>
+                <p>Track your ongoing acquisition processes</p>
+            </div>
+
+            <div class="deals-container">
+                <div class="deal-card">
+                    <div class="deal-header">
+                        <div class="deal-info">
+                            <h3>Deal with Sarah Johnson</h3>
+                            <p class="deal-stage">Due Diligence Phase</p>
+                        </div>
+                        <div class="deal-progress">
+                            <div class="progress-circle">
+                                <span>65%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="deal-timeline">
+                        <div class="timeline-item completed">
+                            <i class="fas fa-check"></i>
+                            <span>Initial Agreement</span>
+                        </div>
+                        <div class="timeline-item completed">
+                            <i class="fas fa-check"></i>
+                            <span>LOI Signed</span>
+                        </div>
+                        <div class="timeline-item active">
+                            <i class="fas fa-clock"></i>
+                            <span>Due Diligence</span>
+                        </div>
+                        <div class="timeline-item">
+                            <i class="fas fa-circle"></i>
+                            <span>Final Negotiation</span>
+                        </div>
+                        <div class="timeline-item">
+                            <i class="fas fa-circle"></i>
+                            <span>Closing</span>
+                        </div>
+                    </div>
+
+                    <div class="deal-actions">
+                        <button class="btn-secondary" onclick="viewDealDetails(1)">View Details</button>
+                        <button class="btn-primary" onclick="openDealRoom(1)">Open Deal Room</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Section -->
+        <div id="profile-section" class="dashboard-section">
+            <div class="section-header">
+                <h1>Your Business Profile</h1>
+                <p>Manage how your business appears to buyers</p>
+            </div>
+
+            <div class="profile-container">
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div class="business-logo">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <div class="business-info">
+                            <h2>TechFlow Solutions</h2>
+                            <p>SaaS Platform for Project Management</p>
+                            <div class="business-stats">
+                                <span class="stat">
+                                    <strong>$1.2M</strong>
+                                    <small>Annual Revenue</small>
+                                </span>
+                                <span class="stat">
+                                    <strong>5 years</strong>
+                                    <small>In Business</small>
+                                </span>
+                                <span class="stat">
+                                    <strong>$2.5M</strong>
+                                    <small>Asking Price</small>
+                                </span>
+                            </div>
+                        </div>
+                        <button class="btn-secondary">Edit Profile</button>
+                    </div>
+
+                    <div class="profile-content">
+                        <div class="profile-section">
+                            <h3>Business Overview</h3>
+                            <p>TechFlow Solutions is a comprehensive project management SaaS platform serving over 10,000 active users across 500+ companies. We've built a strong recurring revenue base with 95% customer retention and consistent 25% year-over-year growth.</p>
+                        </div>
+
+                        <div class="profile-section">
+                            <h3>Key Metrics</h3>
+                            <div class="metrics-grid">
+                                <div class="metric">
+                                    <i class="fas fa-users"></i>
+                                    <div>
+                                        <strong>10,000+</strong>
+                                        <span>Active Users</span>
+                                    </div>
+                                </div>
+                                <div class="metric">
+                                    <i class="fas fa-chart-line"></i>
+                                    <div>
+                                        <strong>25%</strong>
+                                        <span>YoY Growth</span>
+                                    </div>
+                                </div>
+                                <div class="metric">
+                                    <i class="fas fa-heart"></i>
+                                    <div>
+                                        <strong>95%</strong>
+                                        <span>Retention Rate</span>
+                                    </div>
+                                </div>
+                                <div class="metric">
+                                    <i class="fas fa-dollar-sign"></i>
+                                    <div>
+                                        <strong>$100</strong>
+                                        <span>Avg. MRR</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Deal Room -->
+    <div id="deal-room" class="page">
+        <nav class="deal-room-nav">
+            <div class="nav-container">
+                <button class="back-btn" onclick="showSellerDashboard()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <div class="deal-info">
+                    <h2>Deal Room - Sarah Johnson</h2>
+                    <p>Due Diligence Phase • 65% Complete</p>
+                </div>
+                <div class="deal-actions">
+                    <button class="btn-secondary">
+                        <i class="fas fa-video"></i>
+                        Schedule Call
+                    </button>
+                    <button class="btn-primary">
+                        <i class="fas fa-comments"></i>
+                        Message
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="deal-room-container">
+            <div class="deal-room-sidebar">
+                <div class="deal-menu">
+                    <a href="#" class="menu-item active" onclick="showDealSection('overview')">
+                        <i class="fas fa-chart-pie"></i>
+                        <span>Overview</span>
+                    </a>
+                    <a href="#" class="menu-item" onclick="showDealSection('documents')">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Documents</span>
+                        <span class="notification-dot"></span>
+                    </a>
+                    <a href="#" class="menu-item" onclick="showDealSection('financials')">
+                        <i class="fas fa-calculator"></i>
+                        <span>Financials</span>
+                    </a>
+                    <a href="#" class="menu-item" onclick="showDealSection('legal')">
+                        <i class="fas fa-gavel"></i>
+                        <span>Legal</span>
+                    </a>
+                    <a href="#" class="menu-item" onclick="showDealSection('ai-insights')">
+                        <i class="fas fa-robot"></i>
+                        <span>AI Insights</span>
+                        <span class="new-badge">New</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="deal-room-content">
+                <!-- Overview Section -->
+                <div id="overview-section" class="deal-section active">
+                    <div class="deal-progress-card">
+                        <h3>Deal Progress</h3>
+                        <div class="progress-timeline">
+                            <div class="timeline-step completed">
+                                <div class="step-icon">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="step-content">
+                                    <h4>Initial Contact</h4>
+                                    <p>Completed March 15, 2024</p>
+                                </div>
+                            </div>
+                            <div class="timeline-step completed">
+                                <div class="step-icon">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="step-content">
+                                    <h4>LOI Signed</h4>
+                                    <p>Completed March 22, 2024</p>
+                                </div>
+                            </div>
+                            <div class="timeline-step active">
+                                <div class="step-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="step-content">
+                                    <h4>Due Diligence</h4>
+                                    <p>In Progress • 65% Complete</p>
+                                    <div class="substeps">
+                                        <div class="substep completed">✓ Financial Review</div>
+                                        <div class="substep completed">✓ Legal Review</div>
+                                        <div class="substep active">⏳ Technical Audit</div>
+                                        <div class="substep">○ Market Analysis</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="timeline-step">
+                                <div class="step-icon">
+                                    <i class="fas fa-circle"></i>
+                                </div>
+                                <div class="step-content">
+                                    <h4>Final Negotiation</h4>
+                                    <p>Estimated April 15, 2024</p>
+                                </div>
+                            </div>
+                            <div class="timeline-step">
+                                <div class="step-icon">
+                                    <i class="fas fa-circle"></i>
+                                </div>
+                                <div class="step-content">
+                                    <h4>Closing</h4>
+                                    <p>Estimated May 1, 2024</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="deal-summary-grid">
+                        <div class="summary-card">
+                            <h4>Deal Value</h4>
+                            <div class="value-large">$2.5M</div>
+                            <p class="value-detail">Initial offer accepted</p>
+                        </div>
+                        <div class="summary-card">
+                            <h4>Structure</h4>
+                            <div class="value-large">70/30</div>
+                            <p class="value-detail">Cash / Seller financing</p>
+                        </div>
+                        <div class="summary-card">
+                            <h4>Timeline</h4>
+                            <div class="value-large">45 days</div>
+                            <p class="value-detail">Estimated to close</p>
+                        </div>
+                        <div class="summary-card">
+                            <h4>Next Step</h4>
+                            <div class="value-large">Tech Audit</div>
+                            <p class="value-detail">Scheduled for tomorrow</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Documents Section -->
+                <div id="documents-section" class="deal-section">
+                    <div class="documents-header">
+                        <h3>Document Center</h3>
+                        <button class="btn-primary">
+                            <i class="fas fa-upload"></i>
+                            Upload Document
+                        </button>
+                    </div>
+
+                    <div class="document-categories">
+                        <div class="category-card">
+                            <div class="category-header">
+                                <h4>Financial Documents</h4>
+                                <span class="doc-count">8 files</span>
+                            </div>
+                            <div class="document-list">
+                                <div class="document-item">
+                                    <i class="fas fa-file-pdf"></i>
+                                    <div class="doc-info">
+                                        <span class="doc-name">P&L Statement 2023.pdf</span>
+                                        <span class="doc-meta">Uploaded 2 days ago • 2.3 MB</span>
+                                    </div>
+                                    <div class="doc-status verified">
+                                        <i class="fas fa-check-circle"></i>
+                                        Verified
+                                    </div>
+                                </div>
+                                <div class="document-item">
+                                    <i class="fas fa-file-excel"></i>
+                                    <div class="doc-info">
+                                        <span class="doc-name">Cash Flow Analysis.xlsx</span>
+                                        <span class="doc-meta">Uploaded 3 days ago • 1.8 MB</span>
+                                    </div>
+                                    <div class="doc-status processing">
+                                        <i class="fas fa-clock"></i>
+                                        Processing
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="category-card">
+                            <div class="category-header">
+                                <h4>Legal Documents</h4>
+                                <span class="doc-count">5 files</span>
+                            </div>
+                            <div class="document-list">
+                                <div class="document-item">
+                                    <i class="fas fa-file-contract"></i>
+                                    <div class="doc-info">
+                                        <span class="doc-name">Articles of Incorporation.pdf</span>
+                                        <span class="doc-meta">Uploaded 1 week ago • 1.2 MB</span>
+                                    </div>
+                                    <div class="doc-status verified">
+                                        <i class="fas fa-check-circle"></i>
+                                        Verified
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="category-card">
+                            <div class="category-header">
+                                <h4>Technical Documentation</h4>
+                                <span class="doc-count">12 files</span>
+                            </div>
+                            <div class="document-list">
+                                <div class="document-item">
+                                    <i class="fas fa-file-code"></i>
+                                    <div class="doc-info">
+                                        <span class="doc-name">System Architecture.pdf</span>
+                                        <span class="doc-meta">Uploaded 5 days ago • 4.1 MB</span>
+                                    </div>
+                                    <div class="doc-status new">
+                                        <i class="fas fa-star"></i>
+                                        New
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Insights Section -->
+                <div id="ai-insights-section" class="deal-section">
+                    <div class="ai-header">
+                        <h3>AI-Powered Insights</h3>
+                        <p>Smart analysis to accelerate your deal</p>
+                    </div>
+
+                    <div class="ai-insights-grid">
+                        <div class="insight-card">
+                            <div class="insight-header">
+                                <i class="fas fa-chart-line"></i>
+                                <h4>Financial Analysis</h4>
+                                <span class="confidence-score">95% Confidence</span>
+                            </div>
+                            <div class="insight-content">
+                                <p><strong>Key Finding:</strong> Revenue growth is consistent with industry benchmarks. The 25% YoY growth rate is sustainable based on market trends and customer acquisition costs.</p>
+                                <div class="insight-metrics">
+                                    <div class="metric">
+                                        <span class="metric-label">Revenue Multiple</span>
+                                        <span class="metric-value good">2.1x</span>
+                                    </div>
+                                    <div class="metric">
+                                        <span class="metric-label">Profit Margin</span>
+                                        <span class="metric-value excellent">32%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="insight-card">
+                            <div class="insight-header">
+                                <i class="fas fa-shield-alt"></i>
+                                <h4>Risk Assessment</h4>
+                                <span class="confidence-score">88% Confidence</span>
+                            </div>
+                            <div class="insight-content">
+                                <p><strong>Risk Level: Low</strong> - Customer concentration is well-distributed with no single customer representing more than 8% of revenue.</p>
+                                <div class="risk-factors">
+                                    <div class="risk-item low">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Customer Diversification</span>
+                                    </div>
+                                    <div class="risk-item low">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Market Position</span>
+                                    </div>
+                                    <div class="risk-item medium">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                        <span>Key Person Dependency</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="insight-card">
+                            <div class="insight-header">
+                                <i class="fas fa-lightbulb"></i>
+                                <h4>Deal Recommendations</h4>
+                                <span class="confidence-score">92% Confidence</span>
+                            </div>
+                            <div class="insight-content">
+                                <p><strong>Recommended Actions:</strong> Based on similar deals, consider negotiating a longer transition period to ensure knowledge transfer.</p>
+                                <div class="recommendations">
+                                    <div class="recommendation">
+                                        <i class="fas fa-arrow-right"></i>
+                                        <span>Extend transition period to 6 months</span>
+                                    </div>
+                                    <div class="recommendation">
+                                        <i class="fas fa-arrow-right"></i>
+                                        <span>Include key employee retention bonuses</span>
+                                    </div>
+                                    <div class="recommendation">
+                                        <i class="fas fa-arrow-right"></i>
+                                        <span>Consider earnout structure for growth targets</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="insight-card">
+                            <div class="insight-header">
+                                <i class="fas fa-search"></i>
+                                <h4>Market Comparison</h4>
+                                <span class="confidence-score">90% Confidence</span>
+                            </div>
+                            <div class="insight-content">
+                                <p><strong>Valuation Analysis:</strong> The asking price of $2.5M is within the fair market range for similar SaaS businesses.</p>
+                                <div class="comparison-chart">
+                                    <div class="chart-bar">
+                                        <span class="bar-label">Market Low</span>
+                                        <div class="bar">
+                                            <div class="bar-fill" style="width: 60%"></div>
+                                        </div>
+                                        <span class="bar-value">$2.1M</span>
+                                    </div>
+                                    <div class="chart-bar current">
+                                        <span class="bar-label">Your Deal</span>
+                                        <div class="bar">
+                                            <div class="bar-fill" style="width: 80%"></div>
+                                        </div>
+                                        <span class="bar-value">$2.5M</span>
+                                    </div>
+                                    <div class="chart-bar">
+                                        <span class="bar-label">Market High</span>
+                                        <div class="bar">
+                                            <div class="bar-fill" style="width: 100%"></div>
+                                        </div>
+                                        <span class="bar-value">$3.1M</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ai-actions">
+                        <button class="btn-secondary">
+                            <i class="fas fa-download"></i>
+                            Export Report
+                        </button>
+                        <button class="btn-primary">
+                            <i class="fas fa-sync"></i>
+                            Refresh Analysis
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Buyer Profile Modal -->
+    <div id="buyer-profile-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Buyer Profile</h2>
+                <button class="close-btn" onclick="closeBuyerProfile()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="buyer-profile-content">
+                    <!-- Content will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
